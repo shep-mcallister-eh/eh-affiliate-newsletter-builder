@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envision Horizons Newsletter Builder V10</title>
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Warning Banner -->
+        <div class="warning-banner">
+            ⚠️ Important: This app does not save your work. Please download your generated newsletter before leaving this page.
+        </div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Envision Horizons Newsletter Builder V10</h1>
+            <p class="subtitle">Create your weekly affiliate newsletter</p>
+        </header>
+
+        <!-- Main Form -->
+        <div class="form-container">
+            <!-- Basic Settings -->
+            <section class="form-section">
+                <h2>Basic Settings</h2>
+                <div class="form-group">
+                    <label class="form-label">Logo URL</label>
+                    <input type="text" id="logoUrl" class="form-control" placeholder="https://your-logo-url.com/logo.png" value="https://sawa-dev-2-storage-bucket.storage.googleapis.com/profiles/b6e6c3b3-731e-4622-a15a-a02f32285cbc.png">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Dashboard URL</label>
+                    <input type="text" id="dashboardUrl" class="form-control" placeholder="https://your-dashboard-url.com" value="https://lookerstudio.google.com/u/3/reporting/3d777e9c-fcd5-4610-a181-b7d570976d9c/page/p_fkn7tptzwd">
+                </div>
+            </section>
+
+            <!-- Newsletter Content -->
+            <section class="form-section">
+                <h2>Newsletter Content</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Intro Text</label>
+                    <div id="introEditor" class="editor-container"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Welcome Text</label>
+                    <div id="welcomeEditor" class="editor-container"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tip Title</label>
+                    <input type="text" id="tipTitle" class="form-control" placeholder="Featured Press Clippings">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tip Content</label>
+                    <div id="tipEditor" class="editor-container"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Trending Title</label>
+                    <input type="text" id="trendingTitle" class="form-control" placeholder="💰 What's Converting This Week">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Trending Content</label>
+                    <div id="trendingEditor" class="editor-container"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Footer Text</label>
+                    <input type="text" id="footerText" class="form-control" placeholder="Questions about these campaigns? Reply to this email!">
+                </div>
+            </section>
+
+            <!-- CSV Upload -->
+            <section class="form-section">
+                <h2>Campaign Data</h2>
+                <div class="form-group">
+                    <label class="form-label">Upload Affiliate Dashboard - Campaigns.csv (from Google Sheets)</label>
+                    <p class="help-text">Upload your campaign data directly from Google Sheets - no conversions needed!</p>
+                    <div class="upload-area">
+                        <input type="file" id="csvFile" accept=".csv" class="file-input">
+                        <label for="csvFile" class="file-label">
+                            <span class="upload-icon">📁</span>
+                            <span class="upload-text">Click to upload Affiliate Dashboard - Campaigns.csv</span>
+                        </label>
+                    </div>
+                    <div id="fileInfo" class="file-info hidden"></div>
+                    <div id="processingStatus" class="processing-status hidden"></div>
+                    <div id="campaignPreview" class="campaign-preview hidden"></div>
+                </div>
+            </section>
+
+            <!-- Generate Button -->
+            <div class="action-section">
+                <button id="generateBtn" class="btn btn--primary btn--large">
+                    Generate Newsletter HTML
+                </button>
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <span>Generating newsletter...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Section -->
+        <div id="outputSection" class="output-section hidden">
+            <div class="success-message">
+                ✅ Newsletter generated successfully!
+            </div>
+            
+            <div class="output-actions">
+                <button id="downloadBtn" class="btn btn--primary">Download HTML</button>
+                <button id="copyBtn" class="btn btn--secondary">Copy to Clipboard</button>
+            </div>
+
+            <div class="preview-section">
+                <h3>Preview</h3>
+                <div class="preview-container">
+                    <iframe id="previewFrame" sandbox="allow-same-origin"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
