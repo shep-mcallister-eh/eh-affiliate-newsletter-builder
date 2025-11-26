@@ -348,7 +348,7 @@ function generateNewsletterHTML() {
 <tr>
 <td width="65%" valign="top" style="padding-right: 15px;">
 <p style="margin: 0 0 10px; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; color: #333333; line-height: 1.4;">
-<span style="background-color: #002E1C; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-family: Arial, sans-serif;">${campaign.commission_rate || ''}</span> ${campaign.campaign_name || campaign.brand_name}
+<span style="background-color: #86957E; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-family: Arial, sans-serif;">${campaign.commission_rate || ''}</span> ${campaign.campaign_name || campaign.brand_name}
 </p>
 <p style="margin: 0 0 10px; font-family: Arial, sans-serif; font-size: 14px; color: #666666; line-height: 1.5;">
 ${campaign.description || ''}
@@ -383,7 +383,7 @@ ${campaign.description || ''}
 <a href="${campaign.campaign_url || '#'}" style="text-decoration: none;">
 <img src="${campaign.image_url || ''}" width="80" alt="${campaign.brand_name || ''}" style="max-width: 80px; margin-bottom: 10px;" /><br />
 <strong style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">${campaign.brand_name || ''}</strong><br />
-<span style="background-color: #002E1C; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-family: Arial, sans-serif; margin: 5px 0; display: inline-block;">${campaign.commission_rate || ''}</span><br /><span style="font-family: Arial, sans-serif; font-size: 12px; color: #666666;">${campaign.grid_subtitle || ''}</span>
+<span style="background-color: #86957E; color: #ffffff; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-family: Arial, sans-serif; margin: 5px 0; display: inline-block;">${campaign.commission_rate || ''}</span><br /><span style="font-family: Arial, sans-serif; font-size: 12px; color: #666666;">${campaign.grid_subtitle || ''}</span>
 </a>
 </td>\n`);
     }
